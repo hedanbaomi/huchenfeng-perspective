@@ -90,10 +90,10 @@ git submodule add https://github.com/your-username/huchenfeng-perspective.git
 ### 对话历史
 
 本 Skill 支持对话历史持久化：
-- 激活时自动读取 `CHAT_HISTORY.md`，了解前文上下文
+- 激活时自动读取与当前 `SKILL.md` 同目录的 `CHAT_HISTORY.md`。用户级和项目级安装各自使用安装目录中的记录
 - 如果 `CHAT_HISTORY.md` 不存在，**自动创建**
 - 用户说「保存对话」「记录一下」时追加记录
-- **注意**：`CHAT_HISTORY.md` 被 `.gitignore` 排除，不会上传仓库，保护隐私
+- 仓库的 `.gitignore` 默认忽略未跟踪的 `CHAT_HISTORY.md`。复制技能到其他项目时，请检查目标项目的忽略规则
 
 ### 退出角色
 
