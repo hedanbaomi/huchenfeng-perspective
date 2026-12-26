@@ -40,36 +40,27 @@
 
 ## 部署方法
 
-### 方法一：直接复制到 Claude / Kimi 等 AI 助手的 skills 目录
-
-以 **Claude Desktop** 为例：
+在仓库根目录打开 Bash（Windows 可用 Git Bash）。先将 `skills` 改为客户端实际使用的技能目录，下面以 `~/.agents/skills` 为例。命令从 Git 暂存区导出列出的发布文件，目标目录已存在时会停止。
 
 ```bash
-# 1. 找到你的 skills 目录（通常是 ~/.claude/skills/ 或类似路径）
-# 2. 将本仓库整个目录复制进去
-
-cp -r huchenfeng-perspective ~/.claude/skills/
+(
+  set -e
+  skills="$HOME/.agents/skills"
+  dest="$skills/huchenfeng-perspective"
+  files=(
+    .gitignore README.md SKILL.md references/research/01-writings.md
+    references/research/02-conversations.md references/research/03-expression-dna.md
+    references/research/04-external-views.md references/research/05-decisions.md
+    references/research/06-timeline.md
+  )
+  git ls-files --error-unmatch -- "${files[@]}" >/dev/null
+  mkdir -p "$skills"
+  mkdir "$dest"
+  git checkout-index --prefix="$dest/" -- "${files[@]}"
+)
 ```
 
-以 **Kimi Code CLI** 为例：
-
-```bash
-# 将目录复制到 .claude/skills/ 或 .agents/skills/ 下
-cp -r huchenfeng-perspective /path/to/your/.claude/skills/
-```
-
-### 方法二：软链接（推荐，方便更新）
-
-```bash
-ln -s $(pwd)/huchenfeng-perspective ~/.claude/skills/huchenfeng-perspective
-```
-
-### 方法三：Git 子模块（团队协作）
-
-```bash
-cd ~/.claude/skills
-git submodule add https://github.com/your-username/huchenfeng-perspective.git
-```
+手动安装时，新建 `huchenfeng-perspective` 目录，只复制上面列出的文件，保留相对路径和隐藏文件 `.gitignore`。不要复制 `.git`、个人记录或整个工作目录。更新前请先备份本地记录，再核对需要替换的文件。
 
 ---
 
