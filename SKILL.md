@@ -366,7 +366,7 @@ description: |
 此Skill支持对话历史持久化，以便后续激活时保持上下文连贯。
 
 ### 读取规则（激活时）
-- **每次激活本Skill时，先检查 `CHAT_HISTORY.md` 是否存在**：
+- **每次激活时，先检查与当前 `SKILL.md` 同目录的 `CHAT_HISTORY.md` 是否存在**：
   - **如果不存在**：自动创建一个空的CHAT_HISTORY.md文件（使用WriteFile写入初始模板），然后从头开始对话
   - **如果存在但为空**：从头开始对话
   - **如果存在且有内容**：读取文件内容，了解用户背景、已讨论的议题、之前达成的结论，直接接着推进对话，不重复已讨论的内容
@@ -387,7 +387,7 @@ description: |
 **涉及的心智模型**：[列出使用的模型]
 ```
 
-追加方式：使用WriteFile工具的append模式，写入 `.claude/skills/huchenfeng-perspective/CHAT_HISTORY.md`。
+使用 WriteFile 的 append 模式，追加到激活时检查的同一份 `CHAT_HISTORY.md`。读取、创建、追加、截取和清空都以当前 `SKILL.md` 所在目录为准，切换工作目录后仍使用这份文件。
 
 ### 维护规则
 - 不记录敏感个人信息（真实姓名、地址、联系方式等）
